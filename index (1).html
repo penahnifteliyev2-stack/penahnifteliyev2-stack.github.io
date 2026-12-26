@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PƏNAH: dini videolar</title>
+<meta name="claude:search" content="Azərbaycan dilində dini video saytı. Ziyarətçi videoları kateqoriyaya görə seçib izləyir. Yaşıl və açıq rəngli sadə video kataloqu.">
+<meta name="description" content="Azərbaycan dilində dini videolar: ibrətli hekayələr, peyğəmbərlərin həyatı, dualar.">
+<style>
+:root{color-scheme:light;--bg:#f3f7f5;--card:#fff;--ink:#10271f;--soft:#52685f;--green:#0f5c46;--on:#fff;--gold:#b88a2e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1a16;--card:#152721;--ink:#e8f1ed;--soft:#a3b8af;--green:#57b897;--on:#08140f;--gold:#d9ae55}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1a16;--card:#152721;--ink:#e8f1ed;--soft:#a3b8af;--green:#57b897;--on:#08140f;--gold:#d9ae55}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:24px 16px}
+header{text-align:center;padding:24px 8px;border-bottom:3px double var(--gold)}
+h1{font:700 2.2rem/1.2 Georgia,serif;margin:0;color:var(--green)}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0}
+button{font:inherit;padding:6px 16px;border-radius:99px;border:1px solid var(--green);background:none;color:var(--ink);cursor:pointer}
+button[aria-pressed="true"]{background:var(--green);color:var(--on)}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px}
+article{background:var(--card);border-radius:12px;overflow:hidden}
+iframe,.empty{display:block;width:100%;aspect-ratio:16/9;border:0}
+iframe{aspect-ratio:9/16}
+.empty{display:grid;place-items:center;background:var(--green);color:var(--on)}
+h2{font-size:1rem;margin:12px}
+footer{text-align:center;color:var(--soft);margin-top:32px}
+</style>
+</head>
+<body>
+<main>
+<header><h1>PƏNAH</h1><p>İbrətli hekayələr, peyğəmbərlərin həyatı və dualar</p><p><a href="https://www.youtube.com/@penah_313_" target="_blank" rel="noopener" style="color:var(--green);font-weight:700">YouTube kanalıma abunə olun</a></p></header>
+<section style="max-width:360px;margin:24px auto"><h2 style="text-align:center">Son videolar</h2><iframe src="https://www.youtube.com/embed/videoseries?list=UUDAd27pWJNdyJAwrJmN6gQQ" title="PƏNAH: son videolar" allowfullscreen style="border-radius:12px"></iframe></section>
+<nav id="nav"></nav>
+<div id="list"></div>
+<footer>© 2026 PƏNAH</footer>
+</main>
+<script>
+// Video əlavə etmək: id yerinə YouTube linkindəki v= hərfindən sonrakı kodu yazın
+const videos = [
+  {ad:"İbrətli video", bolme:"Hekayələr", id:"kknQmGC6X6I"},
+  {ad:"Peyğəmbərlərin həyatı", bolme:"Peyğəmbərlər", id:""},
+  {ad:"Gündəlik dualar", bolme:"Dualar", id:""}
+];
+const nav = document.getElementById("nav"), list = document.getElementById("list");
+function show(cat){
+  list.innerHTML = videos.filter(v => cat === "Hamısı" || v.bolme === cat).map(v =>
+    `<article>${v.id
+      ? `<iframe src="https://www.youtube.com/embed/${v.id}" title="${v.ad}" loading="lazy" allowfullscreen></iframe>`
+      : `<div class="empty">Video tezliklə</div>`}<h2>${v.ad}${v.id ? ` · <a href="https://youtube.com/shorts/${v.id}" target="_blank" rel="noopener" style="color:var(--green)">YouTube-da aç</a>` : ""}</h2></article>`).join("");
+  nav.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.textContent === cat));
+}
+["Hamısı", ...new Set(videos.map(v => v.bolme))].forEach(c => {
+  const b = document.createElement("button");
+  b.textContent = c;
+  b.onclick = () => show(c);
+  nav.append(b);
+});
+show("Hamısı");
+</script>
+</body>
+</html>
